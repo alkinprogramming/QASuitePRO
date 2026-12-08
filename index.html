@@ -1,79 +1,32 @@
 <!DOCTYPE html>
 <html lang="es">
-
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" href="https://cdn.iconscout.com/icon/premium/png-512-thumb/pruebas-de-control-de-calidad-icon-svg-download-png-3563382.png?f=webp&w=256" type="image/x-icon">
         <title>Quality Assurance - Suite de Gestión QA PRO</title>
-        <meta http-equiv="Content-Security-Policy" content="
-            default-src 'self';
-            script-src 'self' 'unsafe-inline' 'unsafe-eval' 
-                https://www.gstatic.com 
-                https://cdnjs.cloudflare.com 
-                https://cdn.jsdelivr.net 
-                https://aistudio.google.com
-                https://*.firebaseio.com
-                https://qasuitepro-default-rtdb.firebaseio.com;
-            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-            img-src 'self' data: blob: https:;
-            font-src 'self' https://fonts.gstatic.com;
-            connect-src 'self' 
-                https://qasuitepro-default-rtdb.firebaseio.com 
-                https://*.firebaseio.com 
-                https://*.googleapis.com 
-                https://www.googleapis.com 
-                https://identitytoolkit.googleapis.com 
-                https://securetoken.googleapis.com 
-                https://aistudio.google.com 
-                https://www.gstatic.com 
-                https://cdnjs.cloudflare.com 
-                https://cdn.jsdelivr.net
-                wss://*.firebaseio.com 
-                wss://qasuitepro-default-rtdb.firebaseio.com;
-            frame-src 'self' 
-                https://*.firebaseio.com 
-                https://qasuitepro-default-rtdb.firebaseio.com 
-                https://www.gstatic.com;
-        ">
-
-        <!-- Firebase SDK (DEBEN IR ANTES de app.js) -->
-        <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-
-        <!-- DOMPurify para seguridad -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
-
-        <!-- PDF.js -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-        <!-- XLSX -->
-        <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
         <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     </head>
-
     <body>
-
-        <!-- PANTALLA DE AUTENTICACIÓN -->
-        <div id="authScreen" class="auth-container" style="display: flex;">
+        <!-- ============ PANTALLA DE AUTENTICACIÓN ============ -->
+        <div id="authScreen" class="auth-container">
             <div class="auth-card">
                 <div class="auth-header">
                     <div class="auth-logo">🛡️</div>
                     <h1 class="auth-title">QA Suite PRO</h1>
                     <p class="auth-subtitle">Gestión integral de calidad</p>
                 </div>
-                
-                <!-- Login -->
+
+                <!-- Formulario de Login -->
                 <div id="loginForm">
                     <div class="form-group">
-                        <label>Usuario</label>
-                        <input type="text" id="loginUser" placeholder="Tu usuario">
+                        <label for="loginUser">Usuario</label>
+                        <input type="text" id="loginUser" placeholder="Usuario" autocomplete="username">
                     </div>
                     <div class="form-group">
-                        <label>Contraseña</label>
-                        <input type="password" id="loginPass" placeholder="Tu contraseña">
+                        <label for="loginPass">Contraseña</label>
+                        <input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password">
                     </div>
                     <button class="btn btn-accent" onclick="doLogin()">Iniciar sesión</button>
                     <div class="auth-toggle">
@@ -81,27 +34,28 @@
                     </div>
                 </div>
 
-                <!-- Register -->
-                <div id="registerForm" style="display: none;">
+                <!-- Formulario de Registro -->
+                <div id="registerForm" style="display:none;">
                     <div class="form-group">
-                        <label>Nombre completo</label>
-                        <input type="text" id="regName" placeholder="Tu nombre">
-                    </div>
-                    <div class="form-group">
-                        <label>Usuario</label>
-                        <input type="text" id="regUser" placeholder="Elige un usuario">
+                        <label for="regName">Nombre completo</label>
+                        <input type="text" id="regName" placeholder="Nombre completo">
                     </div>
                     <div class="form-group">
-                        <label>Contraseña</label>
-                        <input type="password" id="regPass" placeholder="Mínimo 6 caracteres">
+                        <label for="regUser">Usuario</label>
+                        <input type="text" id="regUser" placeholder="Usuario">
                     </div>
                     <div class="form-group">
-                        <label>Confirmar contraseña</label>
-                        <input type="password" id="regPass2" placeholder="Repite la contraseña">
+                        <label for="regPass">Contraseña</label>
+                        <input type="password" id="regPass" placeholder="Contraseña" autocomplete="new-password">
                     </div>
-                    <div style="background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 8px; font-size: 0.8rem; color: var(--text2); margin-bottom: 15px;">
-                        ℹ️ Tu cuenta se creará con rol de <b>Consultor</b>. Un administrador deberá confirmar tu rol y asignar tus proyectos.
+                    <div class="form-group">
+                        <label for="regPass2">Confirmar contraseña</label>
+                        <input type="password" id="regPass2" placeholder="Confirmar contraseña" autocomplete="new-password">
                     </div>
+                    <p class="auth-note">
+                        ℹ️ Tu cuenta se creará con rol de <strong>Consultor</strong>.
+                        Un administrador deberá confirmar tu rol y asignar tus proyectos.
+                    </p>
                     <button class="btn btn-accent" onclick="doRegister()">Registrarse</button>
                     <div class="auth-toggle">
                         ¿Ya tienes cuenta? <b onclick="showLogin()">Iniciar sesión</b>
@@ -110,20 +64,20 @@
             </div>
         </div>
 
-        <!-- PANTALLA PRINCIPAL DE LA APP -->
-        <div id="appScreen" style="display: none;">
-            <!-- Sidebar -->
-            <aside id="sidebar" class="sidebar"></aside>
+        <!-- ============ PANTALLA DE APLICACIÓN ============ -->
+        <div id="appScreen" style="display:none;">
+            <!-- Sidebar (construido dinámicamente por JS) -->
+            <nav class="sidebar" id="sidebar" aria-label="Menú principal"></nav>
 
-            <!-- Main Wrapper -->
+            <!-- Contenido principal -->
             <div class="main-wrapper">
                 <!-- Header -->
                 <header class="header">
                     <div class="header-left">
-                        <button class="burger" onclick="toggleSidebar()">☰</button>
+                        <button class="burger" onclick="toggleSidebar()" aria-label="Alternar menú">☰</button>
                         <div class="project-selector">
                             <span>📌</span>
-                            <select id="activeProjectSelect" onchange="onProjectChange()">
+                            <select id="activeProjectSelect" onchange="onProjectChange()" aria-label="Seleccionar proyecto">
                                 <option value="">-- Selecciona un Proyecto --</option>
                             </select>
                         </div>
@@ -133,23 +87,22 @@
                         </div>
                     </div>
                     <div class="header-right">
-                        <button class="icon-btn" onclick="toggleCommandPalette()" title="Buscar (Ctrl+K)">🔍</button>
-                        <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                        <button class="icon-btn" onclick="toggleNotifications()" aria-label="Notificaciones">
                             🔔
-                            <span id="notifBadge" class="notification-badge" style="display: none;">0</span>
+                            <span class="notification-badge" id="notifBadge">0</span>
                         </button>
-                        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+                        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
                             <span id="themeIcon">🌓</span>
                         </button>
                         <div class="user-dropdown-container">
-                            <div class="user-trigger" onclick="toggleUserMenu()">
-                                <div id="userAvatar" class="avatar">U</div>
+                            <button class="user-trigger" onclick="toggleUserMenu()" aria-label="Menú de usuario">
+                                <div class="avatar" id="userAvatar">U</div>
                                 <span id="userDisplay">Usuario</span>
                                 <span>▼</span>
-                            </div>
-                            <div id="userMenu" class="dropdown-menu">
+                            </button>
+                            <div class="dropdown-menu" id="userMenu">
                                 <a href="#" onclick="openProfile(); return false;">👤 Mi Perfil</a>
-                                <a href="#" onclick="navigateTo('ajustes'); return false;">⚙️ Ajustes</a>
+                                <a href="#" id="menuAjustes" onclick="navigateTo('ajustes'); return false;">⚙️ Ajustes</a>
                                 <a href="#" onclick="navigateTo('manual'); return false;">📖 Manual de Usuario</a>
                                 <div class="divider"></div>
                                 <a href="#" class="danger" onclick="handleLogout(); return false;">🚪 Cerrar Sesión</a>
@@ -158,35 +111,60 @@
                     </div>
                 </header>
 
-                <!-- Content Area -->
-                <main id="contentArea" class="content"></main>
+                <!-- Área de contenido -->
+                <main class="content" id="contentArea" aria-live="polite"></main>
             </div>
         </div>
 
-        <!-- OVERLAYS Y MODALES -->
-        <div id="modalContainer"></div>
-        <div id="toastContainer"></div>
-        
-        <!-- Panel de Notificaciones -->
-        <div id="notificationsPanel" class="notifications-panel"></div>
+        <!-- ============ PANEL DE NOTIFICACIONES ============ -->
+        <div class="notifications-panel" id="notificationsPanel" role="region" aria-label="Notificaciones"></div>
 
-        <!-- Command Palette -->
-        <div id="commandPalette" class="command-palette-overlay" style="display: none;" onclick="if(event.target===this) closeCommandPalette()">
-            <div class="command-palette">
+        <!-- ============ CONTENEDOR DE MODALES ============ -->
+        <div id="modalContainer"></div>
+
+        <!-- ============ CONTENEDOR DE TOASTS ============ -->
+        <div id="toastContainer" aria-live="assertive"></div>
+
+        <!-- ============ COMMAND PALETTE ============ -->
+        <div id="commandPalette" class="command-palette-overlay" style="display:none;">
+            <div class="command-palette" role="dialog" aria-label="Buscador global">
                 <div class="command-palette-header">
                     <span class="command-palette-icon">🔍</span>
-                    <input type="text" id="commandPaletteInput" class="command-palette-input" placeholder="Escribe para buscar en todos los módulos...">
+                    <input type="text" class="command-palette-input" id="commandPaletteInput"
+                        placeholder="Buscar en todo el sistema..." aria-label="Buscar">
                     <span class="command-palette-shortcut">ESC</span>
                 </div>
-                <div id="commandPaletteResults" class="command-palette-results"></div>
+                <div class="command-palette-results" id="commandPaletteResults"></div>
                 <div class="command-palette-footer">
-                    <div class="command-palette-footer-item"><kbd>↑↓</kbd> Navegar</div>
+                    <div class="command-palette-footer-item"><kbd>↑</kbd><kbd>↓</kbd> Navegar</div>
                     <div class="command-palette-footer-item"><kbd>↵</kbd> Seleccionar</div>
                     <div class="command-palette-footer-item"><kbd>ESC</kbd> Cerrar</div>
                 </div>
             </div>
         </div>
+
+        <!-- ============ SCRIPTS EXTERNOS ============ -->
+        <!-- Firebase (compat para API clásica) -->
+        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+        <!-- DOMPurify para sanitización XSS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+
+        <!-- PDF.js para extracción de texto de PDFs -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+        <script>
+            if (typeof pdfjsLib !== 'undefined') {
+                pdfjsLib.GlobalWorkerOptions.workerSrc =
+                    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+        </script>
+
+        <!-- SheetJS para exportación a Excel -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+        <!-- Aplicación principal -->
         <script src="app.js"></script>
     </body>
-
 </html>
